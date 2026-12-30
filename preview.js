@@ -12,6 +12,7 @@ const post = (path, args) => fetch(`${path}?${new URLSearchParams(args)}`, { met
 const md = markdownit({
   html: true,
   linkify: true,
+  breaks: true, // as in GitHub issues, pull requests and comments
   highlight: (code, lang) =>
     hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : "",
 })
