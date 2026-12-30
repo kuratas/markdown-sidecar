@@ -397,6 +397,13 @@ A leading slash means the project root.  Return nil outside the project."
                        (funcall callback)
                      (message "Fetching failed, see *markdown-sidecar-install*")))))))
 
+(defun markdown-sidecar-active-p ()
+  "Return non-nil if the preview pane is on display.
+A preview in a web browser does not count."
+  (and (buffer-live-p markdown-sidecar--view)
+       (get-buffer-window markdown-sidecar--view t)
+       t))
+
 ;;;###autoload
 (defun markdown-sidecar (&optional browser)
   "Toggle the live preview of the current Markdown buffer.
@@ -404,8 +411,7 @@ The preview then follows your edits, scrolling, and buffer switches.  Without
 xwidget support it opens in a web browser, once.  With prefix argument BROWSER,
 always open it in a web browser."
   (interactive "P")
-  (if (and (not browser) (buffer-live-p markdown-sidecar--view)
-           (get-buffer-window markdown-sidecar--view t))
+  (if (and (not browser) (markdown-sidecar-active-p))
       (markdown-sidecar--close)
     (let ((buffer (cond ((markdown-sidecar--markdown-p (current-buffer)) (current-buffer))
                         ((buffer-live-p markdown-sidecar--buffer) markdown-sidecar--buffer)
