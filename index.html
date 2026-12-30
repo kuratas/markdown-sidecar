@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Markdown</title>
+<link rel="stylesheet" href="/lib/github-markdown-css/github-markdown-light.css">
+<link rel="stylesheet" href="/lib/@highlightjs/cdn-assets/styles/github.min.css">
+<link rel="stylesheet" href="/lib/katex/dist/katex.min.css">
+<style>
+  body { margin: 0; background: #fff; }
+  #body { max-width: 1012px; margin: 0 auto; padding: 32px; box-sizing: border-box; }
+  /* Use the full width of the Emacs pane */
+  .pane #body { max-width: none; padding: 16px 24px; }
+  #off { display: none; position: fixed; right: 12px; bottom: 12px; padding: 6px 12px;
+         border-radius: 6px; background: #f7768e; color: #1a1b26; font: 13px sans-serif; }
+  .markdown-body :is(code, pre, kbd, samp) { font-family: var(--code-font, ui-monospace), SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  /* WebKit draws disabled unchecked boxes as if they were filled */
+  .task-list-item-checkbox { appearance: none; width: 13px; height: 13px; vertical-align: -1px;
+                             border: 1px solid #818b98; border-radius: 3px; background: #fff; }
+  .task-list-item-checkbox:checked { border-color: #0969da; background: #0969da; }
+  .task-list-item-checkbox:checked::after { content: ""; display: block; width: 3px; height: 7px; margin: 1px auto;
+                                            border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .mermaid-svg { text-align: center; }
+</style>
+<article id="body" class="markdown-body"></article>
+<div id="off">Disconnected from Emacs. Reconnects automatically</div>
+<script src="/lib/markdown-it/dist/browser/markdown-it.umd.min.js"></script>
+<script src="/lib/markdown-it-footnote/dist/markdown-it-footnote.min.js"></script>
+<script src="/lib/markdown-it-emoji/dist/markdown-it-emoji.min.js"></script>
+<script src="/lib/markdown-it-task-lists/dist/markdown-it-task-lists.min.js"></script>
+<script src="/lib/katex/dist/katex.min.js"></script>
+<script src="/lib/markdown-it-texmath/texmath.js"></script>
+<script src="/lib/@highlightjs/cdn-assets/highlight.min.js"></script>
+<script src="/lib/dompurify/dist/purify.min.js"></script>
+<script src="/lib/mermaid/dist/mermaid.min.js"></script>
+<script type="module" src="/preview.js"></script>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+*.elc
+*-autoloads.el
+*-pkg.el
